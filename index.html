@@ -1,0 +1,160 @@
+<! DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>student registration form </title>
+
+        <style>
+            * {
+                margin: 0;
+                padding : 0;
+                box-sizing: borger-box;
+
+            }
+            body{
+                font-family: Arial, sans-serif;
+                background-color: #f0eaff;
+                display: flex;
+                justify-content: center;
+                align-items: center ;
+                min-height: 100vh;
+
+            }
+            .container{
+                background-color: white;
+                width: 400px;
+                padding: 30px;
+                border-radius:12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+
+            h1{
+                text-align: center;
+                color: purple;
+                margin-bottom:20px;
+            }
+            label{
+                display: block;
+                margin-top:12px;
+                margin-bottom:5px;
+            }
+            input, select{
+                width :100%;
+                padding:10px;
+                border:1px solid #ccc;
+                border-radius:6px;
+            }
+            button{
+                width:100%;
+                padding: 12px;
+                margin-top: 20px;
+                background-color : purple;
+                color:white;
+                border :none;
+                border-radius:6px;
+                cursor:pointer;
+                font-size:16px;
+            }
+            button:hover{
+                background-color: darkmagenta;
+
+            }
+            #message{
+                margin-top:15px;
+                text-align:center;
+                font-weight:bold;
+            }
+         </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration</h1>
+        <p class="description">Please fill in your details below</p>
+
+        <form id="registrationForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label for="age">Age</label>
+            <input type="number" id="age" placeholder="Enter your age">
+
+            <label for="course">Course</label>
+            <select id="course">
+                <option value="">Select your course</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Electronics">Electronics</option>
+            </select>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+
+            <button type="submit">Register</button>
+
+            <p id="message"></p>
+
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let age = document.getElementById("age").value;
+            let course = document.getElementById("course").value;
+            let password = document.getElementById("password").value;
+
+            if (name === "" || email === "" || age === "" ||
+                course === "" || password === "") {
+
+                message.style.color = "red";
+                message.textContent = "Please fill in all fields.";
+
+            }
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+                message.style.color = "red";
+                message.textContent = "Please enter a valid email.";
+
+            }
+            else if (Number(age) <= 0) {
+
+                message.style.color = "red";
+                message.textContent = "Please enter a valid age.";
+
+            }
+            else if (password.length < 6) {
+
+                message.style.color = "red";
+                message.textContent = "Password must contain at least 6 characters.";
+
+            }
+            else {
+
+                message.style.color = "green";
+                message.textContent = "Registration Successful!";
+
+                form.reset();
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>
